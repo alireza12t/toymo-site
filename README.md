@@ -9,6 +9,8 @@ Live at https://alireza12t.github.io/toymo-site/
 - `index.html`: the whole page. Plain HTML, inline CSS and SVG, a few lines of JS. No frameworks, no build step.
 - `assets/`: the Lilita One font (self hosted, SIL Open Font License), favicon, iPhone home screen icon and the link preview image (`og.png`).
 - `privacy.html`: the privacy page (waitlist, plus the services the app uses).
+- `terms.html` and `rules.html`: draft Terms of Use and Rules and safety pages, not in effect yet. Every new block is marked Draft.
+- `LEGAL-NOTES.md`: what the legal pages cover, how to finish the drafts, and the public sources behind them.
 - `COMPETITORS.md`: notes from looking at similar sites, for design ideas only.
 
 ## Waitlist
