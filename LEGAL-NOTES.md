@@ -14,11 +14,12 @@ Written 2026-12-07. These notes explain the draft legal pages on this site and t
 ## How to finish the drafts
 
 1. Fill every placeholder in square brackets (listed below).
-2. Add the French versions. Quebec's Charter of the French Language asks for French versions of the site and the terms, and the French terms must be offered first.
-3. Have a Quebec lawyer review the terms and rules.
-4. Remove `class="draft"` from every block, the `.draft` and `.banner` CSS, the banner paragraph, and the `noindex` line on `terms.html` and `rules.html`. Update the dates.
+2. Check that every `[CONFIRM]` line describes how Toymo really works on launch day, or change or remove it. Once the Draft badge comes off, each line is a promise.
+3. Add the French versions. Quebec's Charter of the French Language asks for French versions of the site and the terms, and the French terms must be offered first.
+4. Have a Quebec lawyer review the terms and rules.
+5. Remove `class="draft"` from every block, the `.draft` and `.banner` CSS, the banner paragraph, and the `noindex` line on `terms.html` and `rules.html`. Update the dates.
 
-Placeholders: `[LEGAL NAME]`, `[MAILING ADDRESS]`, `[CONTACT EMAIL]`, `[PHONE]`, `[PRIVACY EMAIL]`, `[NAME]`, `[TITLE]`, `[PHOTO RETENTION]`, `[MODEL RETENTION]`, `[CANCEL WINDOW]`, `[14]`, `[REPLY DAYS]`, `[AND OTHER COUNTRIES]`, `[FRENCH VERSION LINK]`, `[CONFIRM BOTH]`.
+Placeholders: `[LEGAL NAME]`, `[MAILING ADDRESS]`, `[CONTACT EMAIL]`, `[PHONE]`, `[PRIVACY EMAIL]`, `[NAME]`, `[TITLE]`, `[PHOTO RETENTION]`, `[MODEL RETENTION]`, `[CANCEL WINDOW]`, `[14]`, `[REPLY DAYS]`, `[AND OTHER COUNTRIES]`, `[FRENCH VERSION LINK]`, and `[CONFIRM]` on lines that must be checked against the app. The index page placeholders sit in the waitlist consent note.
 
 ## Situations the pages address
 
