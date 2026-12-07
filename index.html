@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toymo: turn anything into a little toy</title>
+<meta name="description" content="Toymo is an iPhone app, coming soon. Snap or scan anything (you, your pet, your favourite thing) and get it back as a small 3D printed toy. Full colour, or white with a paint kit. Made in Montreal.">
+<link rel="canonical" href="https://alireza12t.github.io/toymo/">
+<meta name="theme-color" content="#FFF6EA">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Toymo">
+<meta property="og:title" content="Toymo: turn anything into a little toy">
+<meta property="og:description" content="Snap or scan anything with your iPhone and get it back as a small 3D printed toy. Join the waitlist.">
+<meta property="og:url" content="https://alireza12t.github.io/toymo/">
+<meta property="og:image" content="https://alireza12t.github.io/toymo/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toymo logo with a little toy dog on a coral base">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lilita One";font-style:normal;font-weight:400;font-display:swap;src:url(assets/lilita-one-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--coral:#FF5A4E;--sun:#FFC23D;--teal:#19B5A5;--sky:#3D8BFF;--ink:#1B2438;--cream:#FFF6EA;--muted:#4A5468;--pine:#E9B97C}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .45em;letter-spacing:.01em}
+h2{font-size:clamp(2.1rem,7.5vw,3.3rem)}
+h3{font-size:1.5rem}
+p{margin:0 0 1em}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:10}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1120px;margin:0 auto}
+.logo{display:block;line-height:0}
+.logo svg{width:118px;height:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:"Lilita One",system-ui,sans-serif;font-size:1.2rem;line-height:1;letter-spacing:.02em;color:var(--ink);background:var(--coral);border:3px solid var(--ink);border-radius:14px;padding:0 1.15em;min-height:56px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn-sm{font-size:1rem;min-height:42px;padding:0 .9em;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+
+/* hero */
+.hero{padding:8px 0 64px}
+.hero .wrap{display:grid;gap:24px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px 5px 8px;font-size:.92rem;font-weight:600}
+.pill i{width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--ink)}
+.hero h1{font-size:clamp(2.75rem,12.5vw,5.4rem);margin:.32em 0 .28em}
+.hl{white-space:nowrap;background:linear-gradient(transparent 60%,var(--sun) 60%,var(--sun) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lede{font-size:1.15rem;color:var(--muted);max-width:34em;margin-bottom:1.3em}
+.hero-art{width:100%;max-width:560px;height:auto;margin:0 auto}
+
+/* signup */
+.signup{display:flex;flex-direction:column;gap:12px;max-width:540px;margin:0}
+.signup input[type=email]{font:inherit;font-size:1.06rem;min-height:56px;width:100%;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.signup input[type=email]::placeholder{color:#7D8698}
+.note{font-size:.93rem;color:var(--muted);margin:.8em 0 0}
+.msg{font-weight:600;margin:.5em 0 0;min-height:0}
+.msg:empty{display:none}
+.msg.err{color:#B3261E}
+.done{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px 18px;max-width:540px;color:var(--ink)}
+.done b{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:1.35rem;display:block;line-height:1.1;margin-bottom:2px}
+.done .tick{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal);border:3px solid var(--ink);display:grid;place-items:center}
+@media (min-width:560px){.signup{flex-direction:row}.signup input[type=email]{flex:1}}
+
+/* bands and drips */
+.band{position:relative;padding:60px 0 64px}
+.band.coral{background:var(--coral)}
+.band.sun{background:var(--sun)}
+.band.ink{background:var(--ink);color:var(--cream)}
+.after-drips{padding-top:104px}
+.drips{position:absolute;left:0;right:0;top:100%;height:1px;pointer-events:none;z-index:1}
+.drip{position:absolute;top:-2px;border-radius:0 0 999px 999px;transform-origin:50% 0}
+.drip.dot::after{content:"";position:absolute;left:50%;top:calc(100% + 9px);width:70%;aspect-ratio:1;border-radius:50%;background:inherit;transform:translateX(-50%)}
+.js .drip{transform:scaleY(.15);transition:transform 1.1s cubic-bezier(.3,.9,.4,1)}
+.js .drip.dot::after{opacity:0;transition:opacity .3s ease 1s}
+.js .drips.in .drip{transform:scaleY(1)}
+.js .drips.in .drip.dot::after{opacity:1}
+.section-intro{max-width:36em}
+.band.coral .section-intro p,.band.sun .section-intro p{color:var(--ink)}
+
+/* cards */
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+
+/* steps */
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}
+.step{padding:20px 20px 18px;position:relative}
+.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.step-top svg{width:56px;height:56px}
+.num{font-family:"Lilita One",system-ui,sans-serif;font-size:1.25rem;width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;background:var(--cream);line-height:1}
+.step h3{margin-bottom:.3em}
+.step p{margin:0;color:var(--muted)}
+@media (min-width:720px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* finishes */
+.finishes{display:grid;gap:22px;margin-top:26px}
+.finish{overflow:hidden;display:flex;flex-direction:column}
+.finish .art{border-bottom:3px solid var(--ink);padding:14px 10px 6px}
+.finish .art svg{width:100%;max-width:360px;height:auto;margin:0 auto}
+.finish .art.sky{background:#DDEBFF}
+.finish .art.mint{background:#D4F3EF}
+.finish .body{padding:20px 22px 24px}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.02em;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.tag.c{background:var(--sun)}
+.tag.p{background:var(--teal)}
+.finish p{color:var(--muted);margin:0}
+@media (min-width:760px){.finishes{grid-template-columns:1fr 1fr}}
+
+/* kit */
+.kit{display:grid;gap:22px;align-items:center}
+.kit-art{width:100%;max-width:520px;height:auto;margin:0 auto}
+.kit p{font-size:1.1rem}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem}
+
+/* montreal + faq */
+.mtl{display:flex;gap:18px;align-items:center;padding:22px;margin:0 0 56px;max-width:780px}
+.mtl svg{flex:none;width:64px;height:64px}
+.mtl h2{font-size:1.9rem;margin:0 0 .2em}
+.mtl p{margin:0;color:var(--muted)}
+.faq{display:grid;gap:14px;max-width:780px}
+.faq details{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 56px 16px 18px;font-weight:700;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:16px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:2.5px solid var(--ink);background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13h10M13 8v10' stroke='%231B2438' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 18px 18px;margin:0;color:var(--muted)}
+
+/* final */
+.final{text-align:center;padding:72px 0 28px}
+.final .badge{width:min(300px,72vw);height:auto;margin:0 auto 30px}
+.final h2{color:#fff}
+.final p.lead{color:#D5DAE4;font-size:1.12rem;max-width:30em;margin:0 auto 1.4em}
+.final .signup{margin:0 auto}
+.final .signup input[type=email]{border-color:#fff}
+.final .btn{box-shadow:4px 4px 0 var(--sun)}
+.final .btn:hover{box-shadow:5px 5px 0 var(--sun)}
+.final .btn:active{box-shadow:1px 1px 0 var(--sun)}
+.final .note{color:#B9C1D0}
+.final .msg.err{color:#FFB4AB}
+.final .done{margin:0 auto;text-align:left}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:2px solid #2C3650;margin-top:64px;padding:22px 0 30px;font-size:.92rem;color:#B9C1D0}
+
+@media (min-width:900px){
+  .hero{padding:24px 0 84px}
+  .hero .wrap{grid-template-columns:1.05fr 1fr;gap:40px}
+  .hero h1{font-size:clamp(3.4rem,5.6vw,4.6rem)}
+  .kit{grid-template-columns:1fr 1.1fr;gap:48px}
+  .band{padding:80px 0 84px}
+  .after-drips{padding-top:128px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .drip{transform:none}.js .drip.dot::after{opacity:1}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#join">Skip to the waitlist</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="logo" viewBox="0 0 520 250">
+    <rect x="18" y="20" width="484" height="172" rx="36" fill="#1B2438"/>
+    <rect x="8" y="8" width="484" height="172" rx="36" fill="#FF5A4E"/>
+    <path d="M78 180H98V226A10 10 0 0 1 78 226Z" fill="#FFC23D"/>
+    <path d="M262 180H277V210A7.5 7.5 0 0 1 262 210Z" fill="#19B5A5"/>
+    <path d="M392 180H414V238A11 11 0 0 1 392 238Z" fill="#3D8BFF"/>
+    <path d="M98.2 128.2Q98.2 129.8 86.4 129.8Q72.4 129.3 72.4 128V78.5H65.3Q62.5 78.5 62.5 68.8Q62.5 66.3 63 62.6Q63.4 59 65 59H72.4V46.7Q72.4 43.9 84.2 43.9Q96.1 43.9 96.1 46.1V55.1L96.2 59H108.1Q110.5 59 110.5 68.8Q110.5 78.6 108.1 78.6H98.2ZM123.6 120.7Q114.8 111.1 114.8 94Q114.8 76.9 123.6 67.3Q132.3 57.6 147.2 57.6Q162 57.6 170.7 67.3Q179.4 76.9 179.4 94Q179.4 111.1 170.7 120.7Q162 130.4 147.2 130.4Q132.3 130.4 123.6 120.7ZM147.2 81Q139.3 81 139.3 93.9Q139.3 106.7 147.2 106.7Q155.2 106.7 155.2 93.9Q155.2 81 147.2 81ZM184.4 59.7Q184.4 58.2 197.2 58.2Q210 58.2 210.4 59.6L220.5 92.6L230.2 59.3Q230.8 58.2 238.9 58.2Q257.5 58.2 256.6 60L223.8 153.6Q223.6 154.5 216.1 154.5Q208.6 154.5 202.2 154Q195.8 153.5 196 152.8L208.2 123.4ZM327.9 128.3Q327.9 129.3 315.9 129.3Q304 129.3 304 128V87.3Q304 80.3 299.4 80.3Q297 80.3 293.1 83.4V128.2Q293.1 129.6 281.1 129.6Q269.1 129.6 269.1 128V82.2H265.6Q261 82.2 261 72.6Q261 68.2 262.7 63.8Q264.9 57.6 270 57.6Q275 57.6 279.7 60.3Q284.4 62.9 285.4 65.3Q294 57.6 304.6 57.6Q315.2 57.6 321.6 64.2Q329.2 57.6 339.8 57.6Q362.9 57.6 362.9 85.7V128.3Q362.9 129.3 350.9 129.3Q339 129.3 339 128V87.3Q339 80.3 334.4 80.3Q331.8 80.3 327.9 83.4ZM380.9 120.7Q372.1 111.1 372.1 94Q372.1 76.9 380.9 67.3Q389.6 57.6 404.5 57.6Q419.3 57.6 428 67.3Q436.7 76.9 436.7 94Q436.7 111.1 428 120.7Q419.3 130.4 404.5 130.4Q389.6 130.4 380.9 120.7ZM404.6 81Q396.6 81 396.6 93.9Q396.6 106.7 404.6 106.7Q412.5 106.7 412.5 93.9Q412.5 81 404.6 81Z" fill="#1B2438" transform="translate(7 7)"/>
+    <path d="M98.2 128.2Q98.2 129.8 86.4 129.8Q72.4 129.3 72.4 128V78.5H65.3Q62.5 78.5 62.5 68.8Q62.5 66.3 63 62.6Q63.4 59 65 59H72.4V46.7Q72.4 43.9 84.2 43.9Q96.1 43.9 96.1 46.1V55.1L96.2 59H108.1Q110.5 59 110.5 68.8Q110.5 78.6 108.1 78.6H98.2ZM123.6 120.7Q114.8 111.1 114.8 94Q114.8 76.9 123.6 67.3Q132.3 57.6 147.2 57.6Q162 57.6 170.7 67.3Q179.4 76.9 179.4 94Q179.4 111.1 170.7 120.7Q162 130.4 147.2 130.4Q132.3 130.4 123.6 120.7ZM147.2 81Q139.3 81 139.3 93.9Q139.3 106.7 147.2 106.7Q155.2 106.7 155.2 93.9Q155.2 81 147.2 81ZM184.4 59.7Q184.4 58.2 197.2 58.2Q210 58.2 210.4 59.6L220.5 92.6L230.2 59.3Q230.8 58.2 238.9 58.2Q257.5 58.2 256.6 60L223.8 153.6Q223.6 154.5 216.1 154.5Q208.6 154.5 202.2 154Q195.8 153.5 196 152.8L208.2 123.4ZM327.9 128.3Q327.9 129.3 315.9 129.3Q304 129.3 304 128V87.3Q304 80.3 299.4 80.3Q297 80.3 293.1 83.4V128.2Q293.1 129.6 281.1 129.6Q269.1 129.6 269.1 128V82.2H265.6Q261 82.2 261 72.6Q261 68.2 262.7 63.8Q264.9 57.6 270 57.6Q275 57.6 279.7 60.3Q284.4 62.9 285.4 65.3Q294 57.6 304.6 57.6Q315.2 57.6 321.6 64.2Q329.2 57.6 339.8 57.6Q362.9 57.6 362.9 85.7V128.3Q362.9 129.3 350.9 129.3Q339 129.3 339 128V87.3Q339 80.3 334.4 80.3Q331.8 80.3 327.9 83.4ZM380.9 120.7Q372.1 111.1 372.1 94Q372.1 76.9 380.9 67.3Q389.6 57.6 404.5 57.6Q419.3 57.6 428 67.3Q436.7 76.9 436.7 94Q436.7 111.1 428 120.7Q419.3 130.4 404.5 130.4Q389.6 130.4 380.9 120.7ZM404.6 81Q396.6 81 396.6 93.9Q396.6 106.7 404.6 106.7Q412.5 106.7 412.5 93.9Q412.5 81 404.6 81Z" fill="#FFFFFF" stroke="#1B2438" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+  </symbol>
+  <symbol id="dog" viewBox="0 0 200 240">
+    <g stroke="#1B2438" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M30 206v14a70 14 0 0 0 140 0v-14" fill="var(--base-side,#D9443A)"/>
+      <ellipse cx="100" cy="206" rx="70" ry="14" fill="var(--base,#FF5A4E)"/>
+      <path d="M138 190c26-2 34-20 28-40c-2-6-9-6-9 0c1 16-6 24-21 26z" fill="var(--fur,#E9A15B)"/>
+      <path d="M58 206c-7-44 6-80 42-80s49 36 42 80z" fill="var(--fur,#E9A15B)"/>
+      <path d="M86 204c-4-22 1-40 14-40s18 18 14 40z" fill="var(--muzzle,#FFF1DD)" stroke="none"/>
+      <rect x="75" y="172" width="21" height="38" rx="10.5" fill="var(--fur,#E9A15B)"/>
+      <rect x="104" y="172" width="21" height="38" rx="10.5" fill="var(--fur,#E9A15B)"/>
+      <path d="M64 138q36 18 72 0l2 11q-38 20-76 0z" fill="var(--collar,#19B5A5)"/>
+      <circle cx="100" cy="160" r="7.5" fill="var(--tag,#FFC23D)"/>
+      <ellipse cx="100" cy="94" rx="45" ry="43" fill="var(--fur,#E9A15B)"/>
+      <ellipse cx="57" cy="94" rx="15" ry="29" transform="rotate(16 57 94)" fill="var(--ear,#9C5B33)"/>
+      <ellipse cx="143" cy="94" rx="15" ry="29" transform="rotate(-16 143 94)" fill="var(--ear,#9C5B33)"/>
+      <ellipse cx="100" cy="115" rx="23" ry="16" fill="var(--muzzle,#FFF1DD)"/>
+      <ellipse cx="100" cy="106" rx="8.5" ry="6" fill="var(--nose,#1B2438)"/>
+      <path d="M100 112v5M92 118q8 6 16 0" fill="none" stroke-width="3"/>
+      <circle cx="82" cy="90" r="5.5" fill="var(--eye,#1B2438)" stroke="none"/>
+      <circle cx="118" cy="90" r="5.5" fill="var(--eye,#1B2438)" stroke="none"/>
+      <circle cx="84" cy="88" r="1.8" fill="#fff" stroke="none" opacity="var(--shine,1)"/>
+      <circle cx="120" cy="88" r="1.8" fill="#fff" stroke="none" opacity="var(--shine,1)"/>
+      <ellipse cx="80" cy="68" rx="14" ry="7" transform="rotate(-24 80 68)" fill="#fff" opacity=".4" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="pot" viewBox="0 0 60 72">
+    <g stroke="#1B2438" stroke-linejoin="round">
+      <path d="M9 24V60A21 7 0 0 0 51 60V24" fill="var(--paint,#E9A15B)" stroke-width="3.5"/>
+      <rect x="15" y="35" width="30" height="21" rx="5" fill="#fff" stroke-width="2.5"/>
+      <rect x="5" y="10" width="50" height="16" rx="6" fill="#fff" stroke-width="3.5"/>
+    </g>
+  </symbol>
+  <symbol id="spark" viewBox="-16 -16 32 32">
+    <path d="M0-14C2-4 4-2 14 0C4 2 2 4 0 14C-2 4-4 2-14 0C-4-2-2-4 0-14Z" stroke="#1B2438" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <a class="logo" href="./" aria-label="Toymo home"><svg viewBox="0 0 520 250" role="img" aria-label="Toymo"><use href="#logo"/></svg></a>
+  <a class="btn btn-sm" href="#join">Join the waitlist</a>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Coming soon to iPhone</span>
+      <h1 id="hero-title">Turn anything into a <span class="hl">little toy.</span></h1>
+      <p class="lede">Snap or scan it with your iPhone. You, your dog, your favourite thing. Toymo turns it into a small 3D printed toy and mails it to you.</p>
+      <div class="signup-box">
+        <form class="signup" action="https://docs.google.com/forms/d/e/1FAIpQLSd5AHVdeCgTOXF87RrCYyaoHf-mU_bO6l77GkCL_AVDPBC3Zg/formResponse" method="POST" novalidate>
+          <label class="sr" for="email-top">Your email</label>
+          <input id="email-top" type="email" name="entry.645356825" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
+            <button class="btn" type="submit">Join the waitlist</button>
+        </form>
+        <p class="msg" aria-live="polite"></p>
+        <p class="note">We only email you about the launch.</p>
+      </div>
+    </div>
+
+    <svg class="hero-art" viewBox="0 0 560 430" role="img" aria-label="A photo of a dog on an iPhone turns into a small 3D printed dog toy, next to three numbered paint pots">
+      <circle cx="370" cy="196" r="150" fill="#FFC23D"/>
+      <use href="#spark" x="496" y="34" width="40" height="40" fill="#3D8BFF"/>
+      <use href="#spark" x="196" y="20" width="30" height="30" fill="#19B5A5"/>
+      <use href="#spark" x="506" y="300" width="30" height="30" fill="#FF5A4E"/>
+      <use href="#dog" x="255" y="34" width="230" height="276"/>
+      <g transform="rotate(-9 105 187)">
+        <defs><clipPath id="scr"><rect x="49" y="71" width="112" height="232" rx="17"/></clipPath></defs>
+        <rect x="40" y="62" width="130" height="250" rx="25" fill="#1B2438"/>
+        <rect x="49" y="71" width="112" height="232" rx="17" fill="#fff"/>
+        <g clip-path="url(#scr)">
+          <rect x="49" y="71" width="112" height="186" fill="#D6E6FF"/>
+          <svg x="52" y="96" width="106" height="124" viewBox="28 40 144 168"><use href="#dog" width="200" height="240"/></svg>
+        </g>
+        <rect x="88" y="77" width="34" height="9" rx="4.5" fill="#1B2438"/>
+        <path d="M60 110V96h14M150 110V96h-14M60 208v14h14M150 208v14h-14" fill="none" stroke="#FF5A4E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="105" cy="281" r="16" fill="none" stroke="#1B2438" stroke-width="2.5"/>
+        <circle cx="105" cy="281" r="11" fill="#FF5A4E" stroke="#1B2438" stroke-width="2.5"/>
+      </g>
+      <path d="M182 128C216 62 262 62 290 108" fill="none" stroke="#1B2438" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <path d="M277.6 103.4L290 110L289.5 96" fill="none" stroke="#1B2438" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-family="Lilita One, system-ui, sans-serif" font-size="17" text-anchor="middle" fill="#1B2438">
+        <use href="#pot" x="70" y="336" width="60" height="72" style="--paint:#E9A15B"/>
+        <text x="100" y="388">1</text>
+        <use href="#pot" x="138" y="342" width="60" height="72" style="--paint:#9C5B33"/>
+        <text x="168" y="394">2</text>
+        <use href="#pot" x="206" y="336" width="60" height="72" style="--paint:#19B5A5"/>
+        <text x="236" y="388">3</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band coral" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2 id="how-title">How it works</h2>
+      <p>No 3D printer needed, and no 3D skills either. Your phone does the scanning and we do the printing.</p>
+    </div>
+    <ol class="steps">
+      <li class="card step">
+        <div class="step-top">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#1B2438" stroke-linejoin="round" stroke-linecap="round"><rect x="15" y="4" width="26" height="48" rx="7" fill="#3D8BFF" stroke-width="3.5"/><rect x="19.5" y="11" width="17" height="30" rx="2.5" fill="#fff" stroke-width="2.5"/><path d="M23 18v-3h3M33 18v-3h-3M23 34v3h3M33 34v3h-3" fill="none" stroke="#FF5A4E" stroke-width="2.2"/><circle cx="28" cy="26" r="4" fill="#FFC23D" stroke-width="2.2"/><circle cx="28" cy="46.5" r="2" fill="#1B2438" stroke="none"/></g></svg>
+          <span class="num" style="background:#FFC23D">1</span>
+        </div>
+        <h3>Snap or scan it</h3>
+        <p>Take photos of the person, pet or thing with your iPhone.</p>
+      </li>
+      <li class="card step">
+        <div class="step-top">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#1B2438" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M28 5l17 9.5L28 24 11 14.5z" fill="#9BE6DC"/><path d="M11 14.5L28 24v19L11 33.5z" fill="#19B5A5"/><path d="M45 14.5L28 24v19l17-9.5z" fill="#118A7E"/><path d="M7 41c9 9 33 9 42 0" fill="none"/><path d="M43.5 37.8L49 41l-5.6 3.4" fill="none"/></g></svg>
+          <span class="num" style="background:#9BE6DC">2</span>
+        </div>
+        <h3>See it in 3D</h3>
+        <p>Toymo turns your photos into a 3D figure. Spin it around before you order.</p>
+      </li>
+      <li class="card step">
+        <div class="step-top">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#1B2438" stroke-width="3.2" stroke-linejoin="round"><path d="M19 6C19 6 7 21 7 30a12 12 0 0 0 24 0C31 21 19 6 19 6z" fill="#FF5A4E"/><path d="M37 14c0 0-12 15-12 24a12 12 0 0 0 24 0c0-9-12-24-12-24z" fill="#fff"/></g></svg>
+          <span class="num" style="background:#FFB1AA">3</span>
+        </div>
+        <h3>Pick a finish</h3>
+        <p>Full colour and ready to go, or white with a paint kit so you can paint it yourself.</p>
+      </li>
+      <li class="card step">
+        <div class="step-top">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#1B2438" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 18l21-10 21 10v22L28 50 7 40z" fill="#E9B97C"/><path d="M7 18l21 10 21-10M28 28v22" fill="none"/><path d="M17.5 13l21 10v7" fill="none" stroke="#3D8BFF" stroke-width="4"/></g></svg>
+          <span class="num" style="background:#BCD6FF">4</span>
+        </div>
+        <h3>Get it in the mail</h3>
+        <p>We print it in Montreal and ship it to you.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="drips" aria-hidden="true">
+    <span class="drip dot" style="left:7%;width:22px;height:54px;background:#FFC23D"></span>
+    <span class="drip" style="left:24%;width:14px;height:30px;background:#FF5A4E"></span>
+    <span class="drip dot" style="left:46%;width:18px;height:66px;background:#19B5A5"></span>
+    <span class="drip" style="left:70%;width:26px;height:44px;background:#3D8BFF"></span>
+    <span class="drip dot" style="left:88%;width:15px;height:32px;background:#FF5A4E"></span>
+  </div>
+</section>
+
+<section class="after-drips" id="finish" aria-labelledby="finish-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2 id="finish-title">Two ways to get your toy</h2>
+      <p style="color:var(--muted)">Pick the one that fits you when you order.</p>
+    </div>
+    <div class="finishes">
+      <article class="card finish">
+        <div class="art sky">
+          <svg viewBox="0 0 300 222" role="img" aria-label="A full colour toy dog on a coral base">
+            <use href="#spark" x="34" y="40" width="30" height="30" fill="#FFC23D"/>
+            <use href="#spark" x="238" y="22" width="24" height="24" fill="#FF5A4E"/>
+            <use href="#spark" x="246" y="140" width="28" height="28" fill="#19B5A5"/>
+            <use href="#dog" x="65" y="8" width="170" height="204"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag c">Ready to display</span>
+          <h3>Full colour</h3>
+          <p>Printed in colour, so it comes out of the box ready to sit on your shelf or desk.</p>
+        </div>
+      </article>
+      <article class="card finish">
+        <div class="art mint">
+          <svg viewBox="0 0 300 222" role="img" aria-label="A white toy dog with numbered markers on each part, next to four numbered paint pots">
+            <use href="#dog" x="16" y="8" width="170" height="204" style="--fur:#FFFFFF;--ear:#F1ECE4;--muzzle:#FFFFFF;--nose:#ECE6DC;--eye:#DCD4C8;--shine:0;--collar:#F6F2EC;--tag:#F6F2EC;--base:#FFFFFF;--base-side:#E7E0D4"/>
+            <g font-family="Lilita One, system-ui, sans-serif" font-size="14" text-anchor="middle" stroke="#1B2438" stroke-width="2.5">
+              <circle cx="122" cy="58" r="11.5" fill="#E9A15B"/>
+              <circle cx="142" cy="96" r="11.5" fill="#9C5B33"/>
+              <circle cx="86" cy="135" r="11.5" fill="#19B5A5"/>
+              <circle cx="101" cy="99" r="11.5" fill="#1B2438"/>
+              <g stroke="none"><text x="122" y="63" fill="#1B2438">1</text><text x="142" y="101" fill="#fff">2</text><text x="86" y="140" fill="#1B2438">3</text><text x="101" y="104" fill="#fff">4</text></g>
+            </g>
+            <g font-family="Lilita One, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1B2438">
+              <use href="#pot" x="196" y="52" width="44" height="53" style="--paint:#E9A15B"/><text x="218" y="91">1</text>
+              <use href="#pot" x="244" y="52" width="44" height="53" style="--paint:#9C5B33"/><text x="266" y="91">2</text>
+              <use href="#pot" x="196" y="118" width="44" height="53" style="--paint:#19B5A5"/><text x="218" y="157">3</text>
+              <use href="#pot" x="244" y="118" width="44" height="53" style="--paint:#1B2438"/><text x="266" y="157">4</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag p">Paint it yourself</span>
+          <h3>White + paint kit</h3>
+          <p>A white toy and numbered paint pots picked for it, packed in a little wooden box. The app shows you what to paint, step by step.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sun" id="kit" aria-labelledby="kit-title" style="margin-top:72px">
+  <div class="wrap kit">
+    <div>
+      <h2 id="kit-title">Paint it yourself, one number at a time</h2>
+      <p>Every pot in the kit has a number. Open the paint guide in the Toymo app, tap a part of your toy, and it tells you which number goes there.</p>
+      <p>It all comes in a wooden box with kraft paper fill, so it makes a nice gift too.</p>
+      <ul class="facts">
+        <li>Numbered paint pots</li>
+        <li>Wooden box</li>
+        <li>Paint guide in the app</li>
+        <li>No experience needed</li>
+      </ul>
+    </div>
+    <svg class="kit-art" viewBox="0 0 460 330" role="img" aria-label="An open wooden box with a white toy dog and numbered paint pots in kraft paper, next to an iPhone showing the paint guide">
+      <ellipse cx="160" cy="306" rx="150" ry="10" fill="#1B2438" opacity=".15"/>
+      <path d="M48 118H272L298 150H22Z" fill="#B57D46" stroke="#1B2438" stroke-width="4" stroke-linejoin="round"/>
+      <use href="#dog" x="40" y="-6" width="150" height="180" style="--fur:#FFFFFF;--ear:#F1ECE4;--muzzle:#FFFFFF;--nose:#ECE6DC;--eye:#DCD4C8;--shine:0;--collar:#F6F2EC;--tag:#F6F2EC;--base:#FFFFFF;--base-side:#E7E0D4"/>
+      <g font-family="Lilita One, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1B2438">
+        <use href="#pot" x="198" y="86" width="40" height="48" style="--paint:#E9A15B"/><text x="218" y="119">1</text>
+        <use href="#pot" x="240" y="86" width="40" height="48" style="--paint:#9C5B33"/><text x="260" y="119">2</text>
+        <use href="#pot" x="188" y="106" width="40" height="48" style="--paint:#19B5A5"/><text x="208" y="139">3</text>
+        <use href="#pot" x="230" y="106" width="40" height="48" style="--paint:#1B2438"/><text x="250" y="139">4</text>
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-width="5">
+        <path d="M30 150c8-14 16-14 24 0s16 14 24 0 16-14 24 0 16 14 24 0 16-14 24 0 16 14 24 0 16-14 24 0 16 14 24 0 16-14 24 0 16 14 24 0 16-14 24 0" stroke="#C99A68"/>
+        <path d="M40 146c10-10 18-6 22 2M98 142c8-8 18-8 24 2M170 146c10-10 20-6 24 2M236 142c8-8 18-6 22 4" stroke="#D9B48A"/>
+      </g>
+      <rect x="20" y="150" width="280" height="150" rx="6" fill="#E9B97C" stroke="#1B2438" stroke-width="4"/>
+      <g fill="none" stroke="#CF9A5C" stroke-width="3" stroke-linecap="round">
+        <path d="M40 186c40-8 80 6 120-2s80-6 120 2"/>
+        <path d="M44 226c30-6 70 4 100-2"/>
+        <path d="M176 244c34-6 60 2 100-4"/>
+        <path d="M48 270c50-6 120 4 200-2"/>
+        <ellipse cx="226" cy="218" rx="12" ry="6"/>
+      </g>
+      <g transform="rotate(7 365 170)">
+        <rect x="300" y="40" width="130" height="252" rx="25" fill="#1B2438"/>
+        <rect x="309" y="49" width="112" height="234" rx="17" fill="#FFF6EA"/>
+        <rect x="348" y="55" width="34" height="9" rx="4.5" fill="#1B2438"/>
+        <use href="#dog" x="315" y="66" width="100" height="120" style="--fur:#FFFFFF;--ear:#9C5B33;--muzzle:#FFFFFF;--nose:#1B2438;--eye:#1B2438;--collar:#F6F2EC;--tag:#F6F2EC;--base:#FFFFFF;--base-side:#E7E0D4"/>
+        <path d="M388 112L402 96" stroke="#1B2438" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="405" cy="91" r="10" fill="#9C5B33" stroke="#1B2438" stroke-width="2.5"/>
+        <text x="405" y="96" font-family="Lilita One, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#fff">2</text>
+        <text x="322" y="214" font-family="Lilita One, system-ui, sans-serif" font-size="15" fill="#1B2438">Ears</text>
+        <g stroke="#1B2438" stroke-width="2.5" font-family="Lilita One, system-ui, sans-serif" font-size="11" text-anchor="middle">
+          <circle cx="331" cy="244" r="10" fill="#E9A15B"/>
+          <circle cx="355" cy="244" r="10" fill="#9C5B33"/>
+          <circle cx="379" cy="244" r="10" fill="#19B5A5"/>
+          <circle cx="403" cy="244" r="10" fill="#1B2438"/>
+          <circle cx="355" cy="244" r="14.5" fill="none" stroke="#FF5A4E" stroke-width="3"/>
+          <g stroke="none"><text x="331" y="248" fill="#1B2438">1</text><text x="355" y="248" fill="#fff">2</text><text x="379" y="248" fill="#1B2438">3</text><text x="403" y="248" fill="#fff">4</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section style="padding:72px 0 80px" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="card mtl">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B2438" stroke-width="3.5" stroke-linejoin="round"><path d="M32 59S12 38 12 25a20 20 0 0 1 40 0c0 13-20 34-20 34z" fill="#FF5A4E"/><circle cx="32" cy="25" r="8" fill="#FFF6EA"/></g></svg>
+      <div>
+        <h2>Made in Montreal</h2>
+        <p>Every Toymo is made and shipped from Montreal, Canada.</p>
+      </div>
+    </div>
+    <h2 id="faq-title">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>When does Toymo come out?</summary>
+        <p>We're still building it. Join the waitlist and we'll email you when it's ready.</p>
+      </details>
+      <details>
+        <summary>Do I need a 3D printer?</summary>
+        <p>No. We print your toy and mail it to you.</p>
+      </details>
+      <details>
+        <summary>What can I turn into a toy?</summary>
+        <p>You, your friends, your pets, or pretty much any thing you love. If you can take photos of it, you can try it.</p>
+      </details>
+      <details>
+        <summary>What phone do I need?</summary>
+        <p>Toymo is an iPhone app.</p>
+      </details>
+      <details>
+        <summary>How much will it cost?</summary>
+        <p>We'll share prices when we launch.</p>
+      </details>
+      <details>
+        <summary>What do you do with my email?</summary>
+        <p>We only use it to email you about the launch. Nothing else.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band ink final" id="join" aria-labelledby="join-title">
+  <div class="wrap">
+    <svg class="badge" viewBox="0 0 520 250" role="img" aria-label="Toymo"><use href="#logo"/></svg>
+    <h2 id="join-title">Be the first to know</h2>
+    <p class="lead">Join the waitlist and we'll email you when Toymo is ready.</p>
+    <div class="signup-box">
+      <form class="signup" action="https://docs.google.com/forms/d/e/1FAIpQLSd5AHVdeCgTOXF87RrCYyaoHf-mU_bO6l77GkCL_AVDPBC3Zg/formResponse" method="POST" novalidate>
+        <label class="sr" for="email-bottom">Your email</label>
+        <input id="email-bottom" type="email" name="entry.645356825" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="msg" aria-live="polite"></p>
+      <p class="note">We only email you about the launch.</p>
+    </div>
+    <footer>
+      <span>&copy; 2026 Toymo. Made in Montreal.</span>
+      <span>An iPhone app, coming soon.</span>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSd5AHVdeCgTOXF87RrCYyaoHf-mU_bO6l77GkCL_AVDPBC3Zg/formResponse';
+  var FIELD = 'entry.645356825';
+  var KEY = 'toymo-waitlist';
+  var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var DONE = '<div class="done" role="status"><span class="tick"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6.5" fill="none" stroke="#1B2438" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>You’re on the list!</b>We’ll email you when Toymo is ready.</div></div>';
+
+  function showDone(){
+    document.querySelectorAll('.signup-box').forEach(function(b){ b.innerHTML = DONE; });
+  }
+  try { if (localStorage.getItem(KEY)) showDone(); } catch(e) {}
+
+  document.querySelectorAll('form.signup').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = form.querySelector('input[type=email]');
+      var btn = form.querySelector('button');
+      var msg = form.parentNode.querySelector('.msg');
+      var email = input.value.trim();
+      msg.textContent = ''; msg.className = 'msg';
+      if (!RE.test(email)) {
+        msg.textContent = 'Please check your email address.'; msg.className = 'msg err';
+        input.focus(); return;
+      }
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Adding you...';
+      var body = new URLSearchParams(); body.append(FIELD, email);
+      fetch(ACTION, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function(){
+          try { localStorage.setItem(KEY, '1'); } catch(e) {}
+          showDone();
+        })
+        .catch(function(){
+          msg.textContent = 'That didn’t go through. Please check your connection and try again.'; msg.className = 'msg err';
+          btn.disabled = false; btn.textContent = label;
+        });
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.drips').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.drips').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

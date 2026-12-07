@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A52"/><stop offset="1" stop-color="#F03E2C"/></linearGradient>
+<clipPath id="c"><rect width="100" height="100" rx="22.5"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="100" height="100" fill="url(#g)"/>
+<path d="M14 0H25V30A5.5 5.5 0 0 1 14 30Z" fill="#FFC23D"/><circle cx="19.5" cy="42" r="3.2" fill="#FFC23D"/>
+<path d="M63 0H71V18A4 4 0 0 1 63 18Z" fill="#19B5A5"/>
+<path d="M78 0H90V38A6 6 0 0 1 78 38Z" fill="#3D8BFF"/><circle cx="84" cy="51" r="3.6" fill="#3D8BFF"/>
+<path d="M58.4 82.4Q58.4 83.6 50.6 83.6Q41.4 83.2 41.4 82.4V49.8H36.8Q34.9 49.8 34.9 43.4Q34.9 41.8 35.2 39.4Q35.6 37 36.6 37H41.4V28.9Q41.4 27.1 49.2 27.1Q57 27.1 57 28.5V34.4L57.1 37H64.9Q66.5 37 66.5 43.4Q66.5 49.9 64.9 49.9H58.4Z" fill="#1B2438" transform="translate(3.5 4)"/>
+<path d="M58.4 82.4Q58.4 83.6 50.6 83.6Q41.4 83.2 41.4 82.4V49.8H36.8Q34.9 49.8 34.9 43.4Q34.9 41.8 35.2 39.4Q35.6 37 36.6 37H41.4V28.9Q41.4 27.1 49.2 27.1Q57 27.1 57 28.5V34.4L57.1 37H64.9Q66.5 37 66.5 43.4Q66.5 49.9 64.9 49.9H58.4Z" fill="#FFFFFF" stroke="#1B2438" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke"/>
+</g></svg>
