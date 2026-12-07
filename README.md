@@ -12,7 +12,16 @@ Live at https://alireza12t.github.io/toymo-site/
 - `terms.html` and `rules.html`: draft Terms of Use and Rules and safety pages, not in effect yet. Every new block is marked Draft.
 - `LEGAL-NOTES.md`: what the legal pages cover, how to finish the drafts, and the public sources behind them.
 - `COMPETITORS.md`: notes from looking at similar sites, for design ideas only.
+- `sitemap.xml`: the pages search engines should index (home and privacy).
+- `llms.txt`: a short plain text summary of Toymo for AI tools, with links to the same pages.
 - `CREDITS.md`: where the app screen graphics and the demo puppy photo come from, and the font license.
+
+## Search
+
+- The home page head has the title, description, link preview tags and JSON-LD (Organization, WebSite, MobileApplication, FAQPage). Keep the JSON-LD true to the visible page: if the FAQ or the steps change, change it too.
+- `terms.html` and `rules.html` carry `noindex` and stay out of `sitemap.xml` and `llms.txt` until they're approved. When they are, remove `noindex` and add them to both.
+- A `robots.txt` only works at the host root (https://alireza12t.github.io/robots.txt, in the alireza12t.github.io repo), so there isn't one here. That file needs one line: `Sitemap: https://alireza12t.github.io/toymo-site/sitemap.xml`.
+- When the French pages are added, link each English and French page to the other with `hreflang` tags and add the French URLs to `sitemap.xml`.
 
 ## Waitlist
 
