@@ -92,55 +92,68 @@ footer{max-width:820px;margin:0 auto;padding:22px 20px 34px;border-top:2px solid
   <h2>What the app collects, and why</h2>
   <div class="card">
     <ul>
-      <li class="draft"><strong>The photos you pick</strong> and the 3D model made from them, to make and show your model and print your figure.</li>
-      <li class="draft"><strong>Order details:</strong> your name, shipping address, email and phone number, what you ordered and its status, to fill and ship your order and keep the records tax and safety laws ask for. Card payments go straight to our payment processor, so we never see your full card number.</li>
-      <li class="draft"><strong>App details:</strong> a random ID the app makes when you install it, your internet address, and a check from Apple that tells us a device is real. We use these to give out free models fairly and stop abuse, and to send order updates if you allow notifications.</li>
+      <li class="draft"><strong>The photos you pick</strong>, to make your 3D model. The app shrinks each photo and saves it again before sending it, which drops the location and camera details stored in the photo. The photos pass through our server to Meshy, and we don't keep a copy. Your 3D model is saved in the app on your phone.</li>
+      <li class="draft"><strong>Your 3D model, when you order.</strong> We store its print file to print your figure and check it against our rules.</li>
+      <li class="draft"><strong>Paint plan pictures</strong>, for paint kits only, as described above.</li>
+      <li class="draft"><strong>Order details:</strong> your name, shipping address, email and phone number, what you ordered, the name you gave your figure, and the order's status. We use them to fill and ship your order, contact you about it, and keep the records tax and product safety laws ask for. Payments go straight to Stripe, so we never see your full card number.</li>
+      <li class="draft"><strong>App details:</strong> a random ID the app makes when you install it, your internet address, and a check from Apple that tells us a device is real. We use these to give out free models fairly and stop abuse. If you allow notifications, we also keep a notification token to send you order updates.</li>
       <li class="draft"><strong>Messages</strong> you send us, to answer you.</li>
     </ul>
-    <p class="draft">You give us photos and order details yourself in the app. Toymo doesn't use them to identify you, find where you are or build a profile of you. We remove location data from photos before we send them anywhere. <span class="ph">[CONFIRM]</span></p>
-    <p class="draft">We treat photos of people as sensitive. We ask for your clear OK in the app before your photos are sent to the service that makes your 3D model, and again before the paint plan step. You can say no. <span class="ph">[CONFIRM]</span></p>
-    <p class="draft">We don't sell your personal information. We don't use your photos to train AI, and we don't let our service providers do it either. <span class="ph">[CONFIRM]</span></p>
+    <p class="draft">You don't need an account. You give us photos and order details yourself in the app. Toymo doesn't use them to identify you, find where you are or build a profile of you.</p>
+    <p class="draft">We treat photos of people as sensitive. We ask for your clear OK in the app before your photos are sent to Meshy. <span class="ph">[CONFIRM]</span> To order a paint kit you need to turn on the paint plan switch, because the paint plan is how we pick your kit's paints. If you'd rather not, you can order a full colour figure instead.</p>
+    <p class="draft">We don't sell your personal information, and we don't use your photos or models to train AI.</p>
   </div>
 
   <h2>Photos of other people</h2>
   <div class="card">
     <p class="draft">Toymo only rebuilds shape and colour. It doesn't recognize faces or work out who someone is. A photo of a person is still their personal information, so you need their OK before you upload it, and a parent's or guardian's OK for a child.</p>
-    <p class="draft">If you're in a Toymo model or figure and didn't agree to it, email <span class="ph">[PRIVACY EMAIL]</span>. We'll stop the order and delete the photos and the model.</p>
-    <p class="draft">We may look at photos and models to check an order against our <a href="rules.html">rules</a> before we print it.</p>
+    <p class="draft">If you're in a Toymo model or figure and didn't agree to it, email <span class="ph">[PRIVACY EMAIL]</span>. We'll stop the order and delete the model and print files we hold.</p>
+    <p class="draft">We may look at the 3D model and the order details to check an order against our <a href="rules.html">rules</a> before we print it.</p>
   </div>
 
-  <h2>Who else gets your information</h2>
+  <h2>Companies that get your information</h2>
   <div class="card">
-    <p class="draft">Besides the services named above, we share only what each one needs to do its job for us:</p>
+    <p class="draft">We share only what each company needs to do its job for us:</p>
     <ul>
-      <li class="draft">our cloud hosting provider, which stores the app's data,</li>
-      <li class="draft">print partners, who get the 3D model and, when they ship to you, your name, address and contact details,</li>
-      <li class="draft">shipping carriers, who get your name, address and contact details,</li>
-      <li class="draft">our payment processor for card payments, and Apple for purchases inside the app,</li>
-      <li class="draft">Google, which holds the waitlist.</li>
+      <li class="draft"><strong>Meshy</strong> gets the photos you pick and turns them into your 3D model.</li>
+      <li class="draft"><strong>Anthropic</strong> gets the paint plan pictures for paint kits, as described above.</li>
+      <li class="draft"><strong>Stripe</strong> handles payments for orders, by card or Apple Pay. It gets your payment details and what you're paying for.</li>
+      <li class="draft"><strong>Shapeways</strong> prints full colour figures and ships them to you. It gets the 3D model, your name, your shipping address and the contact details the carrier needs.</li>
+      <li class="draft"><strong>Slant 3D</strong> prints the white figure for paint kits and ships it to us. It gets the 3D model, not your name or address.</li>
+      <li class="draft"><strong>Canada Post</strong> mails paint kits. It gets your postal code so we can price shipping, then your name and address on the label.</li>
+      <li class="draft"><strong>Amazon Web Services</strong> runs our server and stores orders, print files and app details, in the United States (Virginia).</li>
+      <li class="draft"><strong>Apple</strong> handles purchases inside the app, the device check and notifications.</li>
+      <li class="draft"><strong>Google</strong> holds the waitlist in Google Forms and Google Sheets.</li>
+      <li class="draft"><strong>Telegram</strong> sends us alerts about new orders. They hold counts, order numbers and the name you gave your figure, never your own name, address or email.</li>
     </ul>
-    <p class="draft">They work for us under written agreements that limit what they can do with your information. <span class="ph">[CONFIRM]</span> We may also share information when the law requires it, as our <a href="rules.html">Rules and safety</a> page explains.</p>
+    <p class="draft">They may use your information only to do this work for us, under their terms with us. <span class="ph">[CONFIRM]</span> We may also share information when the law requires it, as our <a href="rules.html">Rules and safety</a> page explains.</p>
   </div>
 
   <h2>Information that leaves Quebec</h2>
   <div class="card">
-    <p class="draft">Some of these services store or process information outside Quebec and outside Canada, including in the United States <span class="ph">[AND OTHER COUNTRIES]</span>. Before we send information outside Quebec, we assess whether it will be properly protected there and put it under a written agreement, as Quebec law requires. <span class="ph">[CONFIRM]</span></p>
+    <p class="draft">Most of these companies store or process information outside Quebec and outside Canada, mainly in the United States. Our own server is in the United States. Before we send information outside Quebec, we assess whether it will be properly protected there and put it under a written agreement, as Quebec law requires. <span class="ph">[CONFIRM]</span></p>
   </div>
 
   <h2>How long we keep it</h2>
   <div class="card">
     <ul>
-      <li class="draft">Photos: <span class="ph">[PHOTO RETENTION]</span>.</li>
-      <li class="draft">3D models: <span class="ph">[MODEL RETENTION]</span>, or until you ask us to delete them.</li>
-      <li class="draft">Order and payment records: as long as tax and consumer product safety laws require (6 years for product safety records).</li>
-      <li class="draft">Waitlist emails: until we've sent the launch emails or you unsubscribe, whichever comes first.</li>
+      <li class="draft"><strong>Photos:</strong> they stay in the app on your phone, and we don't keep them on our server. Meshy's own terms decide how long it keeps what we send it.</li>
+      <li class="draft"><strong>The record of a 3D model job</strong> (no photos): 30 days.</li>
+      <li class="draft"><strong>3D models:</strong> in the app on your phone until you delete them or the app. When you order, the print file stays on our server for 90 days, then it's deleted automatically.</li>
+      <li class="draft"><strong>Paint plan pictures:</strong> 90 days, as described above.</li>
+      <li class="draft"><strong>Orders:</strong> 6 years after the order, because tax and product safety laws ask us to keep these records. <span class="ph">[CONFIRM]</span></li>
+      <li class="draft"><strong>App ID and notification token:</strong> a year after the app last checks in.</li>
+      <li class="draft"><strong>Purchase records from Apple:</strong> as long as your credits or subscription need them.</li>
+      <li class="draft"><strong>Server logs:</strong> 14 days. They don't hold names, addresses, emails or order numbers.</li>
+      <li class="draft"><strong>Waitlist emails:</strong> until we've sent the launch emails or you unsubscribe, whichever comes first.</li>
     </ul>
-    <p class="draft">After that we delete the information or make it anonymous.</p>
+    <p class="draft">After that we delete the information or make it anonymous. Deleted information can stay in our backups for up to 35 days before it's gone for good.</p>
   </div>
 
   <h2>Your rights</h2>
   <div class="card">
-    <p class="draft">You can ask to see the personal information we hold about you, get a copy in a common format, fix it, or have it deleted. You can withdraw your OK at any time, for example by turning off the paint plan switch or unsubscribing from emails. Email <span class="ph">[PRIVACY EMAIL]</span>. We reply within 30 days. <span class="ph">[CONFIRM]</span></p>
+    <p class="draft">You can ask to see the personal information we hold about you, get a copy in a common format, fix it, or have it deleted. You can withdraw your OK at any time, for example by unsubscribing from emails. To ask, email <span class="ph">[PRIVACY EMAIL]</span> with your order number, or the email you used, so we can find your information. We may ask you to show it's you before we hand anything over. We reply within 30 days, and it's free.</p>
+    <p class="draft">Your 3D models are saved on your phone, so deleting them in the app, or deleting the app, removes them there.</p>
     <p class="draft">If you're not happy with our answer, you can complain to the Commission d'acc&egrave;s &agrave; l'information du Qu&eacute;bec or the Office of the Privacy Commissioner of Canada.</p>
   </div>
 
@@ -151,7 +164,7 @@ footer{max-width:820px;margin:0 auto;padding:22px 20px 34px;border-top:2px solid
 
   <h2>Keeping it safe</h2>
   <div class="card">
-    <p class="draft">We limit who can reach your information and encrypt it in transit. <span class="ph">[CONFIRM]</span> If something goes wrong and it could cause you serious harm, we'll tell you and the Commission d'acc&egrave;s &agrave; l'information as soon as we can, and tell you what to do. We keep a record of every incident.</p>
+    <p class="draft">We limit who can reach your information. It's encrypted on its way to and from our server, and stored print files are encrypted too. If something goes wrong and it could cause you serious harm, we'll tell you and the Commission d'acc&egrave;s &agrave; l'information as soon as we can, and tell you what to do. We keep a record of every incident.</p>
   </div>
 
   <h2>Changes</h2>
