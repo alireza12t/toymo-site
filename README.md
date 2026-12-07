@@ -7,9 +7,10 @@ Live at https://alireza12t.github.io/toymo-site/
 ## What's here
 
 - `index.html`: the whole page. Plain HTML, inline CSS and SVG, a few lines of JS. No frameworks, no build step.
-- `assets/`: the Lilita One font (self hosted, SIL Open Font License), favicon, iPhone home screen icon and the link preview image (`og.png`).
+- `assets/`: the Lilita One font (self hosted, SIL Open Font License), favicon, iPhone home screen icon, the link preview image (`og.png`), and the app screen graphics (`how-1.webp` to `how-4.webp`, `kit-guide.webp`).
 - `privacy.html`: the privacy page (waitlist, plus the services the app uses).
 - `COMPETITORS.md`: notes from looking at similar sites, for design ideas only.
+- `CREDITS.md`: where the app screen graphics and the demo puppy photo come from, and the font license.
 
 ## Waitlist
 
