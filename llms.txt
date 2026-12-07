@@ -1,0 +1,18 @@
+# Toymo
+
+> Toymo is an iPhone app, coming soon. You snap or scan a person, pet or thing with your iPhone, see it as a 3D model, and order a small 3D printed figure that is mailed to you. There are two finishes: full colour and ready to display, or white with a numbered paint kit and a paint guide in the app.
+
+Key facts:
+
+- Platform: iPhone (iOS). Not released yet. The site has an email waitlist for launch news.
+- No 3D printer and no 3D skills needed. Toymo makes the 3D model from your photos, then has the figure printed and mailed to you.
+- How it works: 1. take photos of the person, pet or thing with your iPhone. 2. see it as a 3D figure and spin it around before you order. 3. pick a finish. 4. get it in the mail.
+- Full colour finish: printed in colour, so it comes out of the box ready to sit on a shelf or desk.
+- White finish with paint kit: a white figure plus numbered paint pots picked for it, packed in a small wooden box with kraft paper fill. In the app's paint guide you tap a part of the figure and it shows which numbered pot goes there. No painting experience needed. The paint kit is for ages 14 and up.
+- Prices and the launch date haven't been announced yet.
+- Toymo is designed in Montreal, Canada, and every paint kit is packed there.
+
+## Pages
+
+- [Home](https://alireza12t.github.io/toymo-site/): what Toymo is, how it works, the two finishes, the paint kit, questions and answers, and the waitlist.
+- [Privacy](https://alireza12t.github.io/toymo-site/privacy.html): how Toymo handles waitlist emails, the photos used to make your 3D figure, and paint plans for paint kits.
