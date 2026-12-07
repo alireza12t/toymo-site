@@ -2,7 +2,7 @@
 
 The coming soon page for Toymo, an iPhone app that turns a photo or scan of anything (you, your pet, your favourite thing) into a small 3D printed toy. Made in Montreal.
 
-Live at https://alireza12t.github.io/toymo/
+Live at https://alireza12t.github.io/toymo-site/
 
 ## What's here
 
