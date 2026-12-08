@@ -1,38 +1,19 @@
 # Legal pages: notes
 
-Written 2026-12-07. These notes explain the draft legal pages on this site and the public sources behind them. They are not legal advice. A Quebec lawyer should review the pages before they take effect.
+Written 2026-12-07. These notes explain the legal pages on this site and the public sources behind them. They are not legal advice. A Quebec lawyer should still review the pages.
 
 ## The pages
 
 | Page | What it covers |
 |---|---|
-| `terms.html` | Who runs Toymo, what the terms cover, age (18+ to order, paint kits 14+), consent for photos of other people, how we may use photos (only to run Toymo), model files, what to expect from a figure, orders and the details shown before you pay, shipping and late delivery, cancelling and refunds, card disputes, Apple subscriptions, safety, models that break the rules, delays, our responsibility, how the terms can change, Quebec law and your home courts, French first, contact |
+| `terms.html` | Who runs Toymo, what the terms cover, age (18+ to order, paint kits 14+), consent for photos of other people, how we may use photos (only to run Toymo), model files, what to expect from a figure, orders and the details shown before you pay, shipping and late delivery, cancelling and refunds, card disputes, Apple subscriptions, safety, models that break the rules, delays, our responsibility, how the terms can change, Quebec law and your home courts, language, contact |
 | `rules.html` | Scanning people (consent, children, public figures, memorial figures), what we won't print, how we check orders, ages, how to report a problem or ask for a takedown, police and government requests, paint kit safety, figure safety |
-| `privacy.html` | The approved "Services we use" text is unchanged. New draft sections: who's responsible, what the app collects, photos of other people, every company that gets information (Meshy, Anthropic, Stripe, Shapeways, Slant 3D, Canada Post, Amazon Web Services, Apple, Google, Telegram), information leaving Quebec, how long we keep each kind of information, your rights and how to ask for deletion, children, keeping it safe, changes |
+| `privacy.html` | The "Services we use" text, plus: who's responsible, what the app collects, photos of other people, every company that gets information (Meshy, Anthropic, Stripe, Shapeways, Slant 3D, Canada Post, Amazon Web Services, Apple, Google, Telegram), information leaving Quebec, how long we keep each kind of information, your rights and how to ask for deletion, children, keeping it safe, changes |
 | `index.html` | Footer links to the three pages, and consent wording under both waitlist forms |
 
-## How to finish the drafts
+## Status
 
-1. Fill every placeholder in square brackets (listed below).
-2. Check that every `[CONFIRM]` line describes how Toymo really works on launch day, or change or remove it. Once the Draft badge comes off, each line is a promise.
-3. Add the French versions. Quebec's Charter of the French Language asks for French versions of the site and the terms, and the French terms must be offered first.
-4. Have a Quebec lawyer review the terms and rules.
-5. Remove `class="draft"` from every block, the `.draft` and `.banner` CSS, the banner paragraph, and the `noindex` line on `terms.html` and `rules.html`. Update the dates.
-
-Placeholders: `[LEGAL NAME]`, `[MAILING ADDRESS]`, `[CONTACT EMAIL]`, `[PHONE]`, `[PRIVACY EMAIL]`, `[NAME]`, `[TITLE]`, `[CANCEL WINDOW]`, `[14]`, `[REPLY DAYS]`, `[FRENCH VERSION LINK]`. The index page placeholders sit in the waitlist consent note.
-
-`[CONFIRM]` marks a line that must be made true before launch:
-
-| Page | Line | What has to happen |
-|---|---|---|
-| Terms | We email you a copy of your order | The order copy email |
-| Privacy | Waitlist consent record and unsubscribe within 10 business days | Keep the record and handle unsubscribes |
-| Privacy | We ask for your OK before photos go to Meshy | A consent step in the app before the upload |
-| Privacy | Companies use information only for us, under their terms with us | Check each company's data terms |
-| Privacy | Assessment before information leaves Quebec | Write the transfer assessment |
-| Privacy | Orders kept 6 years | Delete or make anonymous after 6 years |
-
-The keep times on the privacy page (30 days, 90 days, 14 days, a year, 35 days of backups) and the photo handling match the app's code as of 2026-12-07.
+Published on 2026-12-08 with the operator's name and contact email filled in. Still to come: French versions of the pages (Quebec's Charter of the French Language asks for them, with the French terms offered first) and a review by a Quebec lawyer. When the French pages go up, link each English and French page to the other.
 
 ## Situations the pages address
 
